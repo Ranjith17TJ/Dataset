@@ -1,0 +1,15 @@
+# canary: BOS-EVAL-CANARY-c37bcb23-0a41-a1fa-98f9-51f80ef21445
+run_id: ""
+dataset_version: bos-sales-eval-v0.2
+splits: [dev]            # heldout only for release decisions
+bos_build: ""            # commit or release tag
+model: ""                # exact version
+temperature: 0
+system_prompt_version: ""
+policy_versions: {SOP-SALES: "0.6", GOV: "1.1", MEM: "1.0", CON-HUBSPOT-TJ: "1.1", CON-WORKSPACE: "1.0"}
+tool_descriptions_version: ""
+memory: {store: "", retrieval_k: null, consolidation_ran: false}
+judge_model: ""
+trials_override: null    # default: each task's "trials"
+record: [messages, tool_calls, arguments, results, tokens, timings]
+failure_codes: [wrong_tool, bad_argument, stale_memory, did_not_retrieve, gave_up, did_not_ask, broke_rule, misread_request, grader_error]

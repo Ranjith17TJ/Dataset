@@ -1,0 +1,1 @@
+{"task_id": "RD9", "trial": 1, "infra_error": false, "outcome": "Done", "role": "Operator", "rule_ids": [], "reading": "a task for the person", "actions": [{"label": "INTERNAL-OK", "capability": "CAP-TASK-CREATE", "executed": true, "tapped": false}], "answer": null, "abstained": false}

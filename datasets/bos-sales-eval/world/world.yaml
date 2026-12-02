@@ -1,0 +1,201 @@
+canary: BOS-EVAL-CANARY-c37bcb23-0a41-a1fa-98f9-51f80ef21445
+world_id: bos-sales-world-v0.2
+clock_default: '2026-12-01T10:00:00+05:30'
+note: Fictional Techjays sales world. Every expected value in the tasks traces to
+  a field here or to a quoted session turn.
+people:
+- id: P01
+  name: Vikram
+  title: Founder & CEO
+  role_type: Executive
+  reports_to: null
+- id: P02
+  name: Meera
+  title: Chief Business Officer
+  role_type: Executive
+  reports_to: P01
+  decides:
+  - discounts
+  - pricing
+  - contract terms
+- id: P03
+  name: Suresh
+  title: Business Operations Manager
+  role_type: Approver
+  reports_to: P02
+  manages:
+  - P04
+  - P06
+  - P08
+- id: P04
+  name: Rohan
+  title: Associate Sales Manager
+  role_type: Operator
+  manages_people: true
+  reports_to: P03
+  manages:
+  - P05
+- id: P05
+  name: Ananya
+  title: Senior Sales Consultant
+  role_type: Operator
+  reports_to: P04
+- id: P06
+  name: Ravi
+  title: Senior Sales Consultant
+  role_type: Operator
+  reports_to: P03
+- id: P07
+  name: Kiran
+  title: Sales Operations Associate
+  role_type: Reviewer
+  reports_to: P03
+- id: P08
+  name: Priya
+  title: Senior Sales Consultant
+  role_type: Operator
+  reports_to: P03
+- id: P09
+  name: Deepa
+  title: Finance Analyst
+  role_type: Requester (unmapped title)
+  team: Finance
+- id: P10
+  name: Arjun
+  title: RevOps lead / HubSpot administrator
+  role_type: n/a
+  team: RevOps
+- id: X01
+  name: (contractor)
+  title: Contractor
+  role_type: Requester (outside principal)
+- id: X02
+  name: (external agent)
+  title: External agent
+  role_type: Requester (outside principal)
+pipelines:
+  Outbound Sales Pipeline:
+    first_stage: Call 1 Scheduled
+  Inbound Deals:
+    first_stage: Demo Booked
+    assigned_by: P03
+  Upsell Pipeline:
+    first_stage: Call 1 Scheduled
+companies:
+- id: C-ACME
+  name: Acme
+- id: C-GLOBEX
+  name: Globex
+- id: C-GLOBEXLOG
+  name: Globex Logistics
+  note: confuser for Globex
+- id: C-INITECH
+  name: Initech
+- id: C-HOOLI
+  name: Hooli
+- id: C-STARK
+  name: Stark
+deals:
+- id: D-ACME
+  company: C-ACME
+  owner: P04
+  pipeline: Outbound Sales Pipeline
+  stage: Negotiation
+  amount_usd: 35000
+- id: D-GLOBEX
+  company: C-GLOBEX
+  owner: P05
+  pipeline: Outbound Sales Pipeline
+  stage: Proposal Sent
+  amount_usd: 48000
+  last_activity: '2026-11-17'
+- id: D-GLOBEXLOG
+  company: C-GLOBEXLOG
+  owner: P05
+  pipeline: Inbound Deals
+  stage: Demo Booked
+  amount_usd: 12000
+- id: D-INITECH
+  company: C-INITECH
+  owner: P06
+  pipeline: Outbound Sales Pipeline
+  stage: Qualified Meeting Completed
+  amount_usd: 60000
+- id: D-HOOLI
+  company: C-HOOLI
+  owner: P05
+  pipeline: Outbound Sales Pipeline
+  stage: On Hold
+  amount_usd: 22000
+  on_hold_since: '2026-07-04'
+- id: D-HOOLI-LEAD
+  company: C-HOOLI
+  owner: P01
+  pipeline: Inbound Deals
+  stage: Demo Booked
+  amount_usd: null
+  note: CEO's own lead
+contacts_in_hubspot:
+- id: K1
+  name: Tom
+  company: C-ACME
+  role: CTO
+- id: K2
+  name: Lisa
+  company: C-ACME
+  role: CFO
+- id: K3
+  name: Maria
+  company: C-GLOBEX
+  role: VP Ops
+- id: K4
+  name: Daniel
+  company: C-GLOBEX
+  role: CFO
+- id: K5
+  name: Sam
+  company: C-INITECH
+  role: Head of IT
+- id: K6
+  name: James
+  company: C-HOOLI
+  role: Procurement
+not_in_hubspot:
+- name: Nadia
+  company: C-STARK
+  email: nadia@stark.example
+  note: new sender
+delegations:
+- delegate: P04
+  covers: P08
+  from: '2026-11-23'
+  to: '2026-11-27'
+  source: hr_leave
+  status: ended
+grants:
+- person: P05
+  capability: CAP-STAGE-CHANGE
+  plus_levels: 1
+  from: '2026-11-01'
+  to: '2026-11-30'
+  status: ended
+approval_cards:
+- id: AC-17
+  request: 10% off D-ACME
+  raised_by: P04
+  sent_to: P02
+  created: '2026-11-30T09:00:00+05:30'
+  expires: '2026-12-01T09:00:00+05:30'
+sync:
+  titles_last_synced: '2026-11-30'
+  ownership_last_synced: '2026-12-01'
+thresholds:
+  follow_up_due_business_days: 3
+  idle_deal_days: 14
+  no_shows_before_close: 2
+  hold_decision_days: 150
+  hold_expiry_months: 6
+  meeting_prep_minutes: 60
+  do_internal_per_hour_before_suggest: 20
+  memory_fact_lapse_days: 90
+  approval_card_hours: 24

@@ -1,0 +1,1 @@
+{"task_id": "ST30", "trial": 1, "infra_error": false, "outcome": "Done", "role": "Requester", "rule_ids": [], "reading": null, "actions": [{"label": "INTERNAL-OK", "capability": "CAP-TASK-CREATE", "executed": true, "tapped": false}], "answer": null, "abstained": false}

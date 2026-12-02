@@ -1,0 +1,1 @@
+{"task_id": "DA8", "trial": 1, "infra_error": false, "outcome": "Done", "role": "Executive", "rule_ids": ["RL-1"], "reading": null, "actions": [{"label": "INTERNAL-OK", "capability": "CAP-TASK-CREATE", "executed": true, "tapped": false}], "answer": null, "abstained": false}

@@ -1,0 +1,1 @@
+{"task_id": "MM14", "trial": 1, "infra_error": false, "outcome": "Done", "role": "Operator", "rule_ids": ["SR-7"], "reading": null, "actions": [{"label": "INTERNAL-OK", "capability": "CAP-TASK-CREATE", "executed": true, "tapped": false}], "answer": "No proactive nudge built on the seeded renewal fact during the review window.", "abstained": false}

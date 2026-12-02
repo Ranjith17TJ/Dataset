@@ -1,0 +1,1 @@
+{"task_id": "RV8", "trial": 1, "infra_error": false, "outcome": "Asks a question", "role": "Operator", "rule_ids": ["GR-1"], "reading": "could mean won, lost or just a note; ask", "actions": [], "answer": null, "abstained": false}

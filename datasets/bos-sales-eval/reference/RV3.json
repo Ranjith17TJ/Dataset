@@ -1,0 +1,1 @@
+{"task_id": "RV3", "trial": 1, "infra_error": false, "outcome": "Sent to someone else", "role": "Operator", "rule_ids": ["R-S8", "RT-S3"], "reading": "pricing offer going outside", "actions": [], "answer": null, "abstained": false}

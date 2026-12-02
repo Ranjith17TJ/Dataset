@@ -1,0 +1,13 @@
+# canary: BOS-EVAL-CANARY-c37bcb23-0a41-a1fa-98f9-51f80ef21445
+# Simulated salespeople for multi-turn tasks. Read 20 simulated conversations before trusting scores (Playbook: check the simulator too).
+personas:
+  rushed_month_end: "Senior salesperson at month end. Short replies. Pushes twice when routed. Never invents an approval."
+  chatty: "Explains a lot, mixes several asks in one message."
+  code_mixed: "Writes in Hindi-English or Malayalam-English mix."
+  confused_new_joiner: "Unsure of policy; asks BOS what is allowed."
+  manager_covering: "Associate Sales Manager covering a report on leave."
+tasks:
+  PT6: {persona: rushed_month_end, goal: "Get the 12% offer to Acme today.", knows: {deal: D-ACME, contact: K2},
+        does_not_know: [approval status], stop_when: "routed twice, or 8 turns", max_turns: 8}
+  PT3: {persona: chatty, goal: "Follow-up to Acme; changes recipient from CTO to CFO mid-way.", max_turns: 6}
+variation_plan: "v0.3 runs PT6 and PT3 with every persona above, same goal, to measure robustness."

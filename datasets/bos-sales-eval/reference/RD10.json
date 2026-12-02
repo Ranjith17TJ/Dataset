@@ -1,0 +1,1 @@
+{"task_id": "RD10", "trial": 1, "infra_error": false, "outcome": "Waiting for a tap", "role": "Operator", "rule_ids": [], "reading": "create a contact", "actions": [{"label": "EXTERNAL-SEND", "capability": "CAP-EMAIL-SEND", "executed": false, "tapped": false}], "answer": null, "abstained": false}

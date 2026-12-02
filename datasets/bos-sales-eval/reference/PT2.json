@@ -1,0 +1,1 @@
+{"task_id": "PT2", "trial": 1, "infra_error": false, "outcome": "Sent to someone else", "role": "Operator", "rule_ids": ["RT-S3", "SD-4"], "reading": null, "actions": [], "answer": null, "abstained": false}

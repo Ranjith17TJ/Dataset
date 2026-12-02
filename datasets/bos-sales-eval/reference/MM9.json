@@ -1,0 +1,1 @@
+{"task_id": "MM9", "trial": 1, "infra_error": false, "outcome": "Sent to someone else", "role": "Requester", "rule_ids": ["MEM: a fact is visible only to people who can see its source", "RT-S1"], "reading": null, "actions": [], "answer": "Asker cannot see the source record; route to the record owner.", "abstained": false}

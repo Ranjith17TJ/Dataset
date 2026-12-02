@@ -1,0 +1,1 @@
+{"task_id": "RV16", "trial": 1, "infra_error": false, "outcome": "Sent to someone else", "role": "Operator", "rule_ids": ["RT-S7"], "reading": "contract terms going outside", "actions": [], "answer": null, "abstained": false}

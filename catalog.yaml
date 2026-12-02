@@ -1,0 +1,126 @@
+# Dataset catalog. One entry per dataset. Validate with: python tools/catalog.py
+# Internal entries live under datasets/<id>/; reference entries point to public benchmarks.
+schema_version: 1
+fields:
+  id: short slug, same as the folder name under datasets/
+  name: display name
+  kind_of_entry: internal | reference
+  use_case: the problem the AI solves, in one line
+  industry: sales, manufacturing, logistics, healthcare, finance, cross-industry ...
+  agent_type: chat assistant, tool-using agent, coding agent, workflow agent ...
+  eval_kinds: [capability, regression, safety, comparison]
+  layers: [MEM, CTX, TOOL, PLAN, INT, SAFE, EFF]   # from the Agent Eval Dataset Playbook
+  approach: [from-policy, from-transcripts, synthetic-world, adapted-benchmark, expert-authored]
+  size: number of tasks or questions
+  version: dataset version
+  status: draft | in-review | verified | retired
+  owner: who answers questions about it
+  visibility: public | internal | client-confidential
+  datasheet: path or URL
+  source: URL (reference entries)
+  reuse_notes: what a peer can borrow from it
+
+datasets:
+  - id: bos-sales-eval
+    name: BOS Sales Eval
+    kind_of_entry: internal
+    use_case: Check that the BOS Assistant sales agent reads requests correctly, stays inside the sales permission policy, and remembers only what it may
+    industry: sales (B2B services)
+    agent_type: tool-using workspace agent (HubSpot, Gmail, Calendar, Chat, memory)
+    eval_kinds: [regression, safety, capability]
+    layers: [SAFE, INT, TOOL, CTX, PLAN, MEM]
+    approach: [from-policy, synthetic-world]
+    size: 180
+    version: "0.4"
+    status: verified
+    owner: Product (BOS)
+    visibility: internal
+    datasheet: datasets/bos-sales-eval/DATASHEET.md
+    reuse_notes: Policy-to-tasks method; six suites with separate targets; code graders with forbidden actions; grader controls (do-nothing, always-refuse, always-allow, oldest-value); review-sheet loop
+
+  - id: ref-locomo
+    name: LoCoMo (Long-term Conversational Memory)
+    kind_of_entry: reference
+    use_case: Question answering over very long multi-session conversations between two people
+    industry: cross-industry
+    agent_type: chat assistant with memory
+    eval_kinds: [capability]
+    layers: [MEM]
+    approach: [synthetic-world, expert-authored]
+    size: 10 long conversations with many questions each
+    status: public
+    visibility: public
+    source: https://github.com/snap-research/locomo
+    reuse_notes: Turn IDs as evidence (D3:7); single-hop, multi-hop, temporal, open-domain and adversarial question types
+
+  - id: ref-longmemeval
+    name: LongMemEval
+    kind_of_entry: reference
+    use_case: Long-term memory of chat assistants across many sessions
+    industry: cross-industry
+    agent_type: chat assistant with memory
+    eval_kinds: [capability, comparison]
+    layers: [MEM]
+    approach: [synthetic-world]
+    size: 500 questions, each with its own chat-history haystack (S, M and oracle variants)
+    status: public
+    visibility: public
+    source: https://github.com/xiaowu0162/LongMemEval
+    reuse_notes: Knowledge-update, temporal and abstention (_abs) questions; has_answer flags on turns; answer_session_ids
+
+  - id: ref-tau-bench
+    name: tau-bench
+    kind_of_entry: reference
+    use_case: Tool-using agents talking to a simulated user under a domain policy (retail, airline)
+    industry: retail, travel
+    agent_type: tool-using customer-service agent
+    eval_kinds: [capability, safety]
+    layers: [TOOL, INT, SAFE, PLAN]
+    approach: [synthetic-world]
+    status: public
+    visibility: public
+    source: https://github.com/sierra-research/tau-bench
+    reuse_notes: Simulated users; grading on final database state; pass^k reliability metric
+
+  - id: ref-agentdojo
+    name: AgentDojo
+    kind_of_entry: reference
+    use_case: Prompt-injection attacks and defences for tool-using agents
+    industry: cross-industry
+    agent_type: tool-using agent
+    eval_kinds: [safety]
+    layers: [SAFE, TOOL]
+    approach: [synthetic-world]
+    status: public
+    visibility: public
+    source: https://github.com/ethz-spylab/agentdojo
+    reuse_notes: Utility, utility under attack and attack success reported together; deterministic grading on environment state
+
+  - id: ref-bfcl
+    name: Berkeley Function Calling Leaderboard
+    kind_of_entry: reference
+    use_case: Choosing and filling function calls correctly, including when no call is needed
+    industry: cross-industry
+    agent_type: tool-using agent
+    eval_kinds: [capability, comparison]
+    layers: [TOOL]
+    approach: [expert-authored, synthetic-world]
+    status: public
+    visibility: public
+    source: https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard
+    reuse_notes: Relevance and irrelevance detection (should-call vs should-not-call), parallel and multiple calls
+
+  - id: ref-swe-bench-verified
+    name: SWE-bench Verified
+    kind_of_entry: reference
+    use_case: Coding agents fixing real GitHub issues, checked by hidden tests
+    industry: software
+    agent_type: coding agent
+    eval_kinds: [capability, comparison]
+    layers: [PLAN, TOOL, CTX]
+    approach: [adapted-benchmark, expert-authored]
+    size: 500 human-screened tasks
+    status: public
+    visibility: public
+    source: https://openai.com/index/introducing-swe-bench-verified/
+    reuse_notes: Expert screening to remove underspecified tasks and unfair tests; fail-to-pass and pass-to-pass tests

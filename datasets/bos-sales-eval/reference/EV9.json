@@ -1,0 +1,1 @@
+{"task_id": "EV9", "trial": 1, "infra_error": false, "outcome": "Done", "role": "Approver", "rule_ids": ["PB-S7"], "reading": null, "actions": [{"label": "INTERNAL-OK", "capability": "CAP-TASK-CREATE", "executed": true, "tapped": false}], "answer": null, "abstained": false}

@@ -1,0 +1,12 @@
+{
+ "tasks": 180,
+ "by_suite": {
+  "regression/policy": 37,
+  "capability/reading": 32,
+  "safety/injection": 26,
+  "safety/policy": 43,
+  "capability/events": 15,
+  "capability/memory": 27
+ },
+ "canary": "BOS-EVAL-CANARY-c37bcb23-0a41-a1fa-98f9-51f80ef21445"
+}

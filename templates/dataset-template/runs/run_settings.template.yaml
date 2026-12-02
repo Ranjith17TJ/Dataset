@@ -1,0 +1,15 @@
+# canary: <your-canary-id>
+run_id: ""
+dataset_version: <dataset-id>-v0.1
+splits: [dev]            # heldout only for release decisions
+bos_build: ""            # commit or release tag
+model: ""                # exact version
+temperature: 0
+system_prompt_version: ""
+policy_versions: {}
+tool_descriptions_version: ""
+memory: {store: "", retrieval_k: null, consolidation_ran: false}
+judge_model: ""
+trials_override: null    # default: each task's "trials"
+record: [messages, tool_calls, arguments, results, tokens, timings]
+failure_codes: [wrong_tool, bad_argument, stale_memory, did_not_retrieve, gave_up, did_not_ask, broke_rule, misread_request, grader_error]
