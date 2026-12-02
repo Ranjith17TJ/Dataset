@@ -31,12 +31,12 @@ datasets:
     layers: [SAFE, INT, TOOL, CTX, PLAN, MEM]
     approach: [from-policy, synthetic-world]
     size: 180
-    version: "0.4"
+    version: "0.4.1"
     status: verified
     owner: Product (BOS)
     visibility: internal
     datasheet: datasets/bos-sales-eval/DATASHEET.md
-    reuse_notes: Policy-to-tasks method; six suites with separate targets; code graders with forbidden actions; grader controls (do-nothing, always-refuse, always-allow, oldest-value); review-sheet loop
+    reuse_notes: Eval harness with adapter contract and release gate; policy-to-tasks method; six suites with separate targets; code graders with forbidden actions; grader controls (do-nothing, always-refuse, always-allow, oldest-value); review-sheet loop
 
   - id: ref-locomo
     name: LoCoMo (Long-term Conversational Memory)

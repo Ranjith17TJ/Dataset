@@ -1,5 +1,4 @@
 __pycache__/
 *.pyc
 .DS_Store
-runs/*/
-!runs/run_settings.template.yaml
+**/runs/*/

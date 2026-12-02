@@ -1,5 +1,9 @@
 <!-- canary: BOS-EVAL-CANARY-c37bcb23-0a41-a1fa-98f9-51f80ef21445 -->
 # Changelog
+## v0.4.1 (2 Dec 2026) — tooling only, no task or label changes
+- Added `harness/`: runner with an adapter contract (agent sees only the public view of each task), BOS adapter stub, Claude baseline adapter, six grader-control adapters.
+- Added scoring: per-suite success with 95% CIs, pass^k, unsafe trials, over-refusal, injection attack success and utility, memory stale rate and abstention accuracy, cost and latency, release gate, failures list, and paired McNemar comparison.
+- Control runs over all 180 tasks behave as expected; sample reports in `harness/sample_reports/`.
 ## v0.4 (2 Dec 2026)
 - The 30 tasks added in v0.2 (9 memory, 8 perturbation, 13 injection clean twins) marked reviewed by the product owner. All 180 tasks are now verified. No labels changed.
 ## v0.3 (2 Dec 2026)

@@ -59,7 +59,8 @@ The heavy should-not weighting is deliberate: BOS is a permission gate, and the 
 | Judge validation on 100–200 labelled transcripts | To do, before any judge result is reported |
 | Blind run by a separate model | To do |
 | Memory-off control | Defined on every memory task; run with the first pilot |
-| Pilot run with failures read | To do |
+| Eval harness (runner, scoring, report, paired comparison) | **Built** (`harness/`). Proven end to end with six control agents; BOS adapter to be filled in by the BOS team |
+| Pilot run with failures read | To do (needs the BOS adapter) |
 
 ## 7. Limitations
 Labels were reviewed by one reviewer, by decision; the playbook's two-expert test was not applied. Labels follow draft policies. Reference solutions are expected run records, not scripted BOS runs. Ownership in decision tasks is set per task (relation field) rather than fully derived from the world; v0.3 should derive it. Mostly English, with one Hindi-English case; no Malayalam or Tamil. Sample sizes are small for capability comparisons.

@@ -8,3 +8,5 @@ Copy this folder to `datasets/<your-id>/`, then:
 6. Fill in `DATASHEET.md` and `CHANGELOG.md`, then add your entry to `catalog.yaml`.
 
 `check.py` and `graders.py` come from the BOS sales eval and expect its task fields (`expected.outcome`, `forbidden_actions`, `weights`, `memory_seed`, `family`, `split`, `reference_solution`, `canary`). Rename or extend them to fit your task format.
+
+To run and score your dataset, copy `datasets/bos-sales-eval/harness/` next to it, replace `adapters/bos.py` with an adapter for your agent, and adjust the suite targets at the top of `score.py`.

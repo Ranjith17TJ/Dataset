@@ -13,6 +13,7 @@ Every dataset here is documented the same way (a datasheet, a changelog, and a s
 | [`approaches/`](approaches/) | How to create a dataset: the five approaches, when to use each, and the quality gates every dataset must pass |
 | [`templates/dataset-template/`](templates/dataset-template/) | A blank dataset folder to copy when you start a new one |
 | [`skills/`](skills/) | Claude skills that do the work, starting with `eval-dataset-from-policy` |
+| `datasets/<id>/harness/` | How to run a dataset against an agent and score it. The BOS harness is the reusable example: adapter contract, graders, release gate, paired comparison |
 | [`tools/`](tools/) | `catalog.py` validates the catalog and refreshes this README |
 
 ## Catalog
@@ -20,7 +21,7 @@ Every dataset here is documented the same way (a datasheet, a changelog, and a s
 <!-- catalog:start -->
 | Dataset | Use case | Industry | Eval kinds | Layers | Size | Status |
 |---|---|---|---|---|---|---|
-| [BOS Sales Eval](datasets/bos-sales-eval/DATASHEET.md) v0.4 | Check that the BOS Assistant sales agent reads requests correctly, stays inside the sales permission policy, and remembers only what it may | sales (B2B services) | regression, safety, capability | SAFE, INT, TOOL, CTX, PLAN, MEM | 180 | Internal, verified |
+| [BOS Sales Eval](datasets/bos-sales-eval/DATASHEET.md) v0.4.1 | Check that the BOS Assistant sales agent reads requests correctly, stays inside the sales permission policy, and remembers only what it may | sales (B2B services) | regression, safety, capability | SAFE, INT, TOOL, CTX, PLAN, MEM | 180 | Internal, verified |
 | [LoCoMo (Long-term Conversational Memory)](https://github.com/snap-research/locomo) | Question answering over very long multi-session conversations between two people | cross-industry | capability | MEM | 10 long conversations with many questions each | Public reference, public |
 | [LongMemEval](https://github.com/xiaowu0162/LongMemEval) | Long-term memory of chat assistants across many sessions | cross-industry | capability, comparison | MEM | 500 questions, each with its own chat-history haystack (S, M and oracle variants) | Public reference, public |
 | [tau-bench](https://github.com/sierra-research/tau-bench) | Tool-using agents talking to a simulated user under a domain policy (retail, airline) | retail, travel | capability, safety | TOOL, INT, SAFE, PLAN |  | Public reference, public |
